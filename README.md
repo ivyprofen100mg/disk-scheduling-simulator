@@ -17,7 +17,7 @@ Final Project – Topic 4: Disk Scheduling (FCFS, SSTF, Elevator/SCAN)
 
 ## Description
 
-A console program written in Python that simulates three disk scheduling algorithms:
+The Disk Scheduling Simulator is a program written in Python that simulates three disk scheduling algorithms:
 
 - *FCFS* – First Come, First Served
 - *SSTF* – Shortest Seek Time First
