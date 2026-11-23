@@ -1,6 +1,3 @@
-
-
-
 def run_fcfs(initial_head: int, requests: list[int]) -> dict:
     
     current_head = initial_head
