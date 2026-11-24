@@ -3,10 +3,7 @@ from fcfs import get_disk_input
 
 
 def get_max_cylinder_input(initial_head: int, requests: list[int]) -> int:
-    """
-    Prompts the user for the maximum cylinder used on the disk, ensuring it is
-    at least as large as the initial head and any requested cylinder.
-    """
+    
     min_required = max([initial_head] + list(requests)) if requests else initial_head
     while True:
         try:
