@@ -1,46 +1,66 @@
-from fcfs import get_disk_input
-
-
-def run_sstf(initial_head: int, requests: list[int]) -> dict:
-    
-    remaining = list(requests)
-    current_head = initial_head
-    service_sequence = [initial_head]
+def run_sstf(appointments: list[dict]) -> dict:
+    remaining = list(appointments)
+    current_time = 0
+    service_sequence = []
     steps = []
-    total_movement = 0
+    total_waiting_time = 0
 
     while remaining:
-        closest = min(remaining, key=lambda req: abs(req - current_head))
-        remaining.remove(closest)
+        shortest = min(
+            remaining,
+            key=lambda appointment: appointment["service_time"]
+        )
 
-        movement = abs(closest - current_head)
-        steps.append((current_head, closest, movement))
-        total_movement += movement
-        current_head = closest
-        service_sequence.append(closest)
+        remaining.remove(shortest)
+
+        waiting_time = current_time
+        service_time = shortest["service_time"]
+
+        steps.append({
+            "queue_number": shortest["queue_number"],
+            "name": shortest["name"],
+            "waiting_time": waiting_time,
+            "service_time": service_time
+        })
+
+        total_waiting_time += waiting_time
+        current_time += service_time
+
+        service_sequence.append(shortest)
 
     return {
         "algorithm": "SSTF",
-        "initial_head": initial_head,
-        "request_queue": list(requests),
         "service_sequence": service_sequence,
         "steps": steps,
-        "total_movement": total_movement,
+        "total_waiting_time": total_waiting_time,
+        "average_waiting_time": (
+            total_waiting_time / len(appointments)
+            if appointments else 0
+        )
     }
 
 
 def display_sstf_results(results: dict) -> None:
+    print("\n--- SSTF (Shortest Service Time First) ---")
 
-    print("\n--- SSTF (Shortest Seek Time First) ---")
-    print(f"Initial Head Position : {results['initial_head']}")
-    print(f"Request Queue         : {results['request_queue']}")
-    print(f"Service Sequence      : {' -> '.join(map(str, results['service_sequence']))}")
-    print("\nMovement per Step:")
-    for start, end, dist in results["steps"]:
-        print(f"  {start} -> {end} : {dist} cylinders")
-    print(f"\nTotal Head Movement   : {results['total_movement']} cylinders")
+    print("\nService Sequence:")
+    for appointment in results["service_sequence"]:
+        print(
+            f"Queue #{appointment['queue_number']} - "
+            f"{appointment['name']} - "
+            f"{appointment['purpose']} "
+            f"({appointment['service_time']} minutes)"
+        )
 
+    print("\nWaiting Time per Resident:")
+    for step in results["steps"]:
+        print(
+            f"Queue #{step['queue_number']} - {step['name']} : "
+            f"{step['waiting_time']} minutes"
+        )
 
-if __name__ == "__main__":
-    head, queue = get_disk_input()
-    display_sstf_results(run_sstf(head, queue))
+    print(f"\nTotal Waiting Time: "
+          f"{results['total_waiting_time']} minutes")
+
+    print(f"Average Waiting Time: "
+          f"{results['average_waiting_time']:.2f} minutes")
