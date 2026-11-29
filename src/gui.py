@@ -1,7 +1,4 @@
 import tkinter as tk
-from tkinter import ttk, messagebox
-
-import tkinter as tk
 from tkinter import messagebox, ttk
 
 from main import best_results, parse_queue, run_all, validate_inputs
@@ -25,11 +22,9 @@ class DiskSchedulerApp:
 
     def __init__(self, root):
         self.root = root
-        self.plots = {}
         self.cards = {}
         self.labels = {}
         self.tables = {}
-        self.canvases = {}
 
         root.title("Disk Scheduling Simulator")
         root.geometry("1100x860")
@@ -41,7 +36,6 @@ class DiskSchedulerApp:
         self.build_inputs()
         self.build_summary()
         self.build_tabs()
-        self.load_sample()
 
     def configure_styles(self):
         style = ttk.Style()
@@ -191,8 +185,7 @@ class DiskSchedulerApp:
         ).grid(row=4, column=0, padx=20, pady=(0, 18), sticky="w")
 
         self.make_button(panel, "RUN SIMULATION", BLUE, self.run_simulation, 1)
-        self.make_button(panel, "LOAD SAMPLE", GREEN, self.load_sample, 2)
-        self.make_button(panel, "CLEAR", RED, self.clear_inputs, 3)
+        self.make_button(panel, "CLEAR", RED, self.clear_inputs, 2)
 
     def build_summary(self):
         frame = tk.Frame(self.root, bg=BG)
@@ -282,47 +275,26 @@ class DiskSchedulerApp:
 
             body = tk.Frame(tab, bg=PANEL)
             body.pack(fill="both", expand=True, padx=18, pady=(0, 14))
-            body.grid_columnconfigure(0, weight=2)
-            body.grid_columnconfigure(1, weight=3)
-            body.grid_rowconfigure(0, weight=1)
 
             table = ttk.Treeview(
                 body,
                 columns=("step", "from", "to", "movement", "note"),
                 show="headings",
-                height=8,
+                height=10,
             )
             for column, title, width in [
-                ("step", "Step", 45),
-                ("from", "From", 60),
-                ("to", "To", 60),
-                ("movement", "Movement", 80),
-                ("note", "Note", 130),
+                ("step", "Step", 80),
+                ("from", "From", 140),
+                ("to", "To", 140),
+                ("movement", "Movement", 160),
+                ("note", "Note", 240),
             ]:
                 table.heading(column, text=title)
                 table.column(column, width=width, anchor="center")
-            table.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
-
-            canvas = tk.Canvas(
-                body,
-                bg=CARD,
-                highlightbackground=BORDER,
-                highlightthickness=1,
-            )
-            canvas.grid(row=0, column=1, sticky="nsew")
-            canvas.bind("<Configure>", self.redraw_all)
+            table.pack(fill="both", expand=True)
 
             self.labels[name] = (sequence_label, total_label)
             self.tables[name] = table
-            self.canvases[name] = canvas
-
-    def load_sample(self):
-        self.clear_inputs()
-        self.head_entry.insert(0, "53")
-        self.queue_entry.insert(0, "98, 183, 37, 122, 14, 124, 65, 67")
-        self.min_entry.insert(0, "0")
-        self.max_entry.insert(0, "199")
-        self.direction_var.set("right")
 
     def clear_inputs(self):
         for entry in (
@@ -359,7 +331,7 @@ class DiskSchedulerApp:
             return
 
         for result in results:
-            self.show_result(result, min_cylinder, max_cylinder)
+            self.show_result(result)
 
         winners = best_results(results)
         names = " and ".join(item["algorithm"] for item in winners)
@@ -371,7 +343,7 @@ class DiskSchedulerApp:
         )
         self.notebook.select(0)
 
-    def show_result(self, result, min_cylinder, max_cylinder):
+    def show_result(self, result):
         name = result["algorithm"]
         total = result["total_movement"]
 
@@ -396,52 +368,6 @@ class DiskSchedulerApp:
                 "",
                 tk.END,
                 values=(number, step["from"], step["to"], step["movement"], note),
-            )
-
-        positions = [result["initial_head"], *result["service_sequence"]]
-        self.plots[name] = (positions, min_cylinder, max_cylinder)
-        self.draw_plot(name)
-
-    def redraw_all(self, event=None):
-        for name in self.plots:
-            self.draw_plot(name)
-
-    def draw_plot(self, name):
-        canvas = self.canvases[name]
-        canvas.delete("all")
-        positions, low, high = self.plots[name]
-
-        width = canvas.winfo_width()
-        height = canvas.winfo_height()
-        if width < 80 or height < 80:
-            return
-
-        left, right, top, bottom = 30, 30, 36, 20
-        span = max(high - low, 1)
-        usable_width = width - left - right
-        usable_height = height - top - bottom
-        divisions = max(len(positions) - 1, 1)
-        color = COLORS[name]
-
-        canvas.create_line(left, top - 14, width - right, top - 14, fill=MUTED)
-        canvas.create_text(left, 10, text=str(low), fill=MUTED, font=("Arial", 8))
-        canvas.create_text(
-            width - right, 10, text=str(high), fill=MUTED, font=("Arial", 8)
-        )
-
-        points = []
-        for index, value in enumerate(positions):
-            x = left + (value - low) / span * usable_width
-            y = top + index * usable_height / divisions
-            points.append((x, y))
-
-        for start, end in zip(points, points[1:]):
-            canvas.create_line(*start, *end, fill=color, width=2)
-
-        for (x, y), value in zip(points, positions):
-            canvas.create_oval(x - 4, y - 4, x + 4, y + 4, fill=WHITE, outline=color)
-            canvas.create_text(
-                x, y - 11, text=str(value), fill=WHITE, font=("Arial", 8)
             )
 
 
