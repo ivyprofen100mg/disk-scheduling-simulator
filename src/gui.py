@@ -304,6 +304,21 @@ class DiskSchedulerApp:
             self.max_entry,
         ):
             entry.delete(0, tk.END)
+        self.clear_results()
+
+    def clear_results(self):
+        for name in ALGORITHMS:
+            self.cards[name].config(text="---")
+
+            sequence_label, total_label = self.labels[name]
+            sequence_label.config(text="SERVICE SEQUENCE: Waiting for simulation...")
+            total_label.config(text="TOTAL HEAD MOVEMENT: ---")
+
+            table = self.tables[name]
+            table.delete(*table.get_children())
+
+        self.best_label.config(text="BEST PERFORMANCE: Run a simulation to see results.")
+        self.notebook.select(0)
 
     def read_int(self, entry, label):
         try:
