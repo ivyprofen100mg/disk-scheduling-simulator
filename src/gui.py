@@ -27,7 +27,8 @@ class DiskSchedulerApp:
         self.tables = {}
 
         root.title("Disk Scheduling Simulator")
-        root.geometry("1100x860")
+        window_height = min(1000, root.winfo_screenheight() - 80)
+        root.geometry(f"1150x{window_height}")
         root.minsize(900, 700)
         root.configure(bg=BG)
 
@@ -66,7 +67,7 @@ class DiskSchedulerApp:
             background=CARD,
             fieldbackground=CARD,
             foreground=WHITE,
-            rowheight=24,
+            rowheight=22,
             borderwidth=0,
         )
         style.configure(
@@ -78,13 +79,13 @@ class DiskSchedulerApp:
 
     def build_header(self):
         header = tk.Frame(self.root, bg=BG)
-        header.pack(fill="x", padx=25, pady=(18, 6))
+        header.pack(fill="x", padx=25, pady=(10, 2))
         tk.Label(
             header,
             text="DISK SCHEDULER",
             bg=BG,
             fg=WHITE,
-            font=("Arial", 23, "bold"),
+            font=("Arial", 20, "bold"),
         ).pack(anchor="w")
         tk.Label(
             header,
@@ -92,7 +93,7 @@ class DiskSchedulerApp:
             bg=BG,
             fg=MUTED,
             font=("Arial", 9),
-        ).pack(anchor="w", pady=4)
+        ).pack(anchor="w", pady=2)
 
     def make_input(self, panel, label, row, column, width=18):
         tk.Label(
@@ -101,7 +102,7 @@ class DiskSchedulerApp:
             bg=PANEL,
             fg=MUTED,
             font=("Arial", 9, "bold"),
-        ).grid(row=row, column=column, padx=20, pady=(8, 4), sticky="w")
+        ).grid(row=row, column=column, padx=20, pady=(4, 2), sticky="w")
         entry = tk.Entry(
             panel,
             bg=CARD,
@@ -115,8 +116,8 @@ class DiskSchedulerApp:
             row=row + 1,
             column=column,
             padx=20,
-            pady=(0, 8),
-            ipady=7,
+            pady=(0, 4),
+            ipady=5,
             sticky="ew",
         )
         return entry
@@ -138,9 +139,9 @@ class DiskSchedulerApp:
             row=4,
             column=column,
             padx=20,
-            pady=(0, 18),
+            pady=(0, 10),
             sticky="ew",
-            ipady=6,
+            ipady=4,
         )
 
     def build_inputs(self):
@@ -150,7 +151,7 @@ class DiskSchedulerApp:
             highlightbackground=BORDER,
             highlightthickness=1,
         )
-        panel.pack(fill="x", padx=25, pady=8)
+        panel.pack(fill="x", padx=25, pady=4)
         for column in range(4):
             panel.grid_columnconfigure(column, weight=1)
 
@@ -160,7 +161,7 @@ class DiskSchedulerApp:
             bg=PANEL,
             fg=WHITE,
             font=("Arial", 12, "bold"),
-        ).grid(row=0, column=0, columnspan=4, sticky="w", padx=20, pady=(14, 6))
+        ).grid(row=0, column=0, columnspan=4, sticky="w", padx=20, pady=(8, 2))
 
         self.head_entry = self.make_input(panel, "INITIAL HEAD POSITION", 1, 0)
         self.queue_entry = self.make_input(panel, "REQUEST QUEUE", 1, 1, 30)
@@ -173,7 +174,7 @@ class DiskSchedulerApp:
             bg=PANEL,
             fg=MUTED,
             font=("Arial", 9, "bold"),
-        ).grid(row=3, column=0, padx=20, pady=(4, 4), sticky="w")
+        ).grid(row=3, column=0, padx=20, pady=(2, 2), sticky="w")
 
         self.direction_var = tk.StringVar(value="right")
         ttk.Combobox(
@@ -182,14 +183,14 @@ class DiskSchedulerApp:
             values=["right", "left"],
             state="readonly",
             width=16,
-        ).grid(row=4, column=0, padx=20, pady=(0, 18), sticky="w")
+        ).grid(row=4, column=0, padx=20, pady=(0, 10), sticky="w")
 
         self.make_button(panel, "RUN SIMULATION", BLUE, self.run_simulation, 1)
         self.make_button(panel, "CLEAR", RED, self.clear_inputs, 2)
 
     def build_summary(self):
         frame = tk.Frame(self.root, bg=BG)
-        frame.pack(fill="x", padx=25, pady=6)
+        frame.pack(fill="x", padx=25, pady=4)
 
         for index, name in enumerate(ALGORITHMS):
             card = tk.Frame(
@@ -207,24 +208,27 @@ class DiskSchedulerApp:
                 bg=PANEL,
                 fg=COLORS[name],
                 font=("Arial", 11, "bold"),
-            ).pack(anchor="w", padx=15, pady=(10, 2))
+            ).pack(anchor="w", padx=15, pady=(6, 0))
+
+            row = tk.Frame(card, bg=PANEL)
+            row.pack(anchor="w", padx=15, pady=(0, 6))
 
             value = tk.Label(
-                card,
+                row,
                 text="---",
                 bg=PANEL,
                 fg=WHITE,
-                font=("Arial", 22, "bold"),
+                font=("Arial", 18, "bold"),
             )
-            value.pack(anchor="w", padx=15)
+            value.pack(side="left")
 
             tk.Label(
-                card,
+                row,
                 text="CYLINDERS",
                 bg=PANEL,
                 fg=MUTED,
                 font=("Arial", 8),
-            ).pack(anchor="w", padx=15, pady=(0, 10))
+            ).pack(side="left", padx=(8, 0), pady=(8, 0))
 
             self.cards[name] = value
 
@@ -234,7 +238,7 @@ class DiskSchedulerApp:
             highlightbackground=GREEN,
             highlightthickness=1,
         )
-        best_frame.pack(fill="x", padx=25, pady=6)
+        best_frame.pack(fill="x", padx=25, pady=4)
 
         self.best_label = tk.Label(
             best_frame,
@@ -243,11 +247,11 @@ class DiskSchedulerApp:
             fg="#6EE7B7",
             font=("Arial", 10, "bold"),
         )
-        self.best_label.pack(anchor="w", padx=15, pady=10)
+        self.best_label.pack(anchor="w", padx=15, pady=6)
 
     def build_tabs(self):
         self.notebook = ttk.Notebook(self.root)
-        self.notebook.pack(fill="both", expand=True, padx=25, pady=(6, 14))
+        self.notebook.pack(fill="both", expand=True, padx=25, pady=(4, 10))
 
         for name in ALGORITHMS:
             tab = tk.Frame(self.notebook, bg=PANEL)
@@ -262,7 +266,7 @@ class DiskSchedulerApp:
                 wraplength=1000,
                 justify="left",
             )
-            sequence_label.pack(anchor="w", padx=18, pady=(12, 4))
+            sequence_label.pack(anchor="w", padx=18, pady=(8, 2))
 
             total_label = tk.Label(
                 tab,
@@ -271,10 +275,10 @@ class DiskSchedulerApp:
                 fg=COLORS[name],
                 font=("Arial", 12, "bold"),
             )
-            total_label.pack(anchor="w", padx=18, pady=(0, 8))
+            total_label.pack(anchor="w", padx=18, pady=(0, 4))
 
             body = tk.Frame(tab, bg=PANEL)
-            body.pack(fill="both", expand=True, padx=18, pady=(0, 14))
+            body.pack(fill="both", expand=True, padx=18, pady=(0, 10))
 
             table = ttk.Treeview(
                 body,
@@ -357,6 +361,14 @@ class DiskSchedulerApp:
             )
         )
         self.notebook.select(0)
+        self.fit_window()
+
+    def fit_window(self):
+        """Grow the window (up to the screen) so every table row is visible."""
+        self.root.update_idletasks()
+        limit = self.root.winfo_screenheight() - 80
+        height = min(max(self.root.winfo_height(), self.root.winfo_reqheight()), limit)
+        self.root.geometry(f"{self.root.winfo_width()}x{height}")
 
     def show_result(self, result):
         name = result["algorithm"]
@@ -375,6 +387,7 @@ class DiskSchedulerApp:
 
         table = self.tables[name]
         table.delete(*table.get_children())
+        table.configure(height=max(10, len(result["steps"])))
         for number, step in enumerate(result["steps"], start=1):
             note = ""
             if result.get("boundary_step") == number - 1:
