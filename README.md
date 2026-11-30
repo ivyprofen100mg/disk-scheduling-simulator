@@ -1,68 +1,107 @@
-# Disk Scheduling Simulator
+# 1. Project Title
+ 
+**Disk Scheduling Simulator**
+ 
+# 2. Description
+ 
+The Disk Scheduling Simulator is a Python program that simulates three disk scheduling algorithms:
+ 
+- **FCFS** – First Come, First Served: requests are serviced in the order they arrive.
+- **SSTF** – Shortest Seek Time First: the request closest to the current head position is serviced next (a tie goes to the request that appears first in the queue).
+- **SCAN** – Elevator: the head moves in the chosen direction servicing requests, reaches the disk boundary, then reverses and services the rest.
+For each algorithm the program shows the initial head position, request queue, service sequence, movement per step (absolute difference between cylinders), and total head movement in cylinders. It also compares the three algorithms and reports the one with the lowest head movement.
+ 
+# 3. Features
+ 
+- Three algorithms computed from the user's input (no hard-coded outputs)
+- Step-by-step movement table for every algorithm
+- Input validation (whole numbers only, non-negative cylinders, non-empty queue, cylinder range check)
+- Comparison of all three algorithms
+- Two ways to use it: a command-line interface (`main.py`) and a graphical interface (`gui.py`, built with Tkinter)
 
-*Batangas State University – The National Engineering University*
-College of Informatics and Computing Sciences
-PT 101 – Platform Technologies | 1st Semester AY 2026-2027
-Final Project – Topic 4: Disk Scheduling (FCFS, SSTF, Elevator/SCAN)
+# 4. Project Structure
+ 
+```
+disk-scheduling-simulator/
+├── docs/
+│   ├── screenshots/
+│   ├── Test_cases.md
+│   └── USER_GUIDE.md
+├── src/
+│   ├── fcfs.py
+│   ├── gui.py
+│   ├── main.py
+│   ├── scan.py
+│   └── sstf.py
+└── README.md
+```
+ 
+| File | Purpose |
+|------|---------|
+| `src/fcfs.py` | FCFS algorithm, results display, and shared input prompts |
+| `src/sstf.py` | SSTF algorithm and results display |
+| `src/scan.py` | SCAN (Elevator) algorithm, maximum-cylinder prompt, and results display |
+| `src/main.py` | Command-line program: runs all three algorithms and prints the comparison |
+| `src/gui.py` | Tkinter graphical interface |
+ 
+# 5. Requirements
+ 
+- Python 3.9 or higher
+- No extra libraries are needed. Tkinter (for the GUI) comes with the standard Python installer on Windows and macOS. On Linux, install it with `sudo apt install python3-tk`.
 
-## Group Members
+# 6. How to Run
+ 
+Run these from the project root folder.
+ 
+**Command-line version**
+ 
+```
+python src/main.py
+```
+ 
+**Graphical version**
+ 
+```
+python src/gui.py
+```
+ 
+# 7. How to Run the Tests
+ 
+```
+python tests/test_disk_scheduling.py -v
+```
+ 
+# 9. Assumptions
+ 
+- Movement between two cylinders is the absolute difference of their numbers.
+- SCAN always travels to the disk boundary (the maximum cylinder when moving right, cylinder 0 when moving left) before reversing, even if no request is there.
+- A request equal to the current head position costs 0 cylinders.
+- When two requests are equally close in SSTF, the one that appears first in the queue is serviced first.
 
+# 10. Documentation
+ 
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md) explains the inputs, menu, and how to read the output.
+- [docs/Test_cases.md](docs/Test_cases.md) contains the test cases with expected and actual results.
+
+# 11. Collaborators
+ 
 | Name | Username |
 |------|----------|
 | Abarico, Ivy Keith R. | ivyprofen100mg |
-| Matira, Mark Eric N.| Mark-Eric-22 |
+| Matira, Mark Eric N. | Mark-Eric-22 |
 | Matundan, Reinier Yvan C. | rnr-ban |
-|   Valino, Kyle L.| KYVLY |
+| Valino, Kyle L. | KYVLY |
+ 
 
-
-## Description
-
-The Disk Scheduling Simulator is a program written in Python that simulates three disk scheduling algorithms:
-
-- *FCFS* – First Come, First Served
-- *SSTF* – Shortest Seek Time First
-- *SCAN* – Elevator algorithm (reaches the disk boundary before reversing)
-
-For each algorithm the program shows the initial head position, request queue, service sequence, movement per step, and total head movement in cylinders. It can also compare all three algorithms.
-
-## Project Structure
-
-disk-scheduling-simulator/
-    docs/
-        TESTING.md
-        USER_GUIDE.md
-    src/
-        fcfs.py
-        main.py
-        scan.py
-        sstf.py
-    tests/
-        test_disk_scheduling.py
-    README.md
-
-## How to Run
-
-Requires Python 3.8 or higher. No extra libraries are needed.
-
-python src/main.py
-
-## How to Run the Tests
-
-python tests/test_disk_scheduling.py -v
-
-## Documentation
-
-- docs/USER_GUIDE.md explains the inputs, menu, and how to read the output.
-- docs/TESTING.md contains the test cases with expected and actual results.
-
-## Acknowledgement
-
-The group would like to thank our course instructor, Mr.Joseph Cortez, for teaching us the concepts behind disk scheduling, for the clear guidelines in Platform Technologies, and for the guidance that helped us finish this project.
-
-## Closing
-
+# 12. Acknowledgement
+ 
+The group would like to thank our course instructor, Mr. Joseph Cortez, for teaching us the concepts behind disk scheduling, for the clear guidelines in Platform Technologies, and for the guidance that helped us finish this project.
+ 
+# 13. Closing
+ 
 This project helped us understand how disk scheduling algorithms decide the order of requests and how that affects total head movement. We hope it is useful for anyone learning the topic.
-
+ 
 Thank you for checking out our project.
-
+ 
 *Batangas State University – College of Informatics and Computing Sciences*
+ 
