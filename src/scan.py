@@ -14,11 +14,10 @@ def run_scan(head, queue, min_cylinder, max_cylinder, direction="right"):
 
     order = [*first]
     boundary_step = None
-    if second:
-        last = order[-1] if order else head
-        if last != boundary:
-            boundary_step = len(order)
-            order.append(boundary)
-        order.extend(second)
+    last = order[-1] if order else head
+    if last != boundary:
+        boundary_step = len(order)
+        order.append(boundary)
+    order.extend(second)
 
     return order, boundary_step
