@@ -1,8 +1,5 @@
 # Test Cases – Disk Scheduling Simulator
  
-Batangas State University – The National Engineering University, Alangilan Campus
-College of Informatics and Computing Sciences
- 
 | | |
 |---|---|
 | **Course & Section** | Platform Technologies \| BSIT 2112 |
@@ -13,12 +10,12 @@ College of Informatics and Computing Sciences
  
 This document records how the Disk Scheduling Simulator was tested. The simulator is a Python program that computes the service order and total head movement of three disk scheduling algorithms – FCFS, SSTF, and SCAN (Elevator) – from a head position, a request queue, and a disk range. The tests confirm that every algorithm produces the correct service sequence and total movement, and that invalid input is rejected instead of producing wrong results.
  
-**How the tests were done**
+**How the tests were done:**
  
 - Expected results were worked out by hand from the algorithm definitions before the program was run.
 - Actual results are what the program produced for the same inputs.
 - Each test case lists its input, the service sequence, the expected and actual total head movement, and a pass/fail status, with screenshots of the input and the output.
-**Conventions used in every test**
+**Conventions used in every test:**
  
 - Movement per step is the absolute difference between two cylinders; total head movement is the sum of all steps.
 - SCAN goes to the disk boundary (the maximum cylinder when moving right, the minimum cylinder when moving left) before reversing.
@@ -45,10 +42,11 @@ This document records how the Disk Scheduling Simulator was tested. The simulato
  
 **GIVEN**
  
-| Initial head | Request queue | Minimum cylinder | Maximum cylinder | SCAN direction |
-|---|---|---|---|---|
-| 53 | 98 183 37 122 14 124 65 67 | 0 | 199 | Right |
- 
+- Initial Head: 53
+- Request Queue: 98 183 37 122 14 124 65 67
+- Minimum cylinder: 0
+- Maximum cylinder: 199
+- Scan Direction: Right
 **Expected and actual result**
  
 | Algorithm | Service sequence | Expected total | Actual total |
@@ -82,10 +80,11 @@ This document records how the Disk Scheduling Simulator was tested. The simulato
  
 **GIVEN**
  
-| Initial head | Request queue | Minimum cylinder | Maximum cylinder | SCAN direction |
-|---|---|---|---|---|
-| 53 | 98 183 37 122 14 124 65 67 | 0 | 199 | Left |
- 
+- Initial Head: 53
+- Request Queue: 98 183 37 122 14 124 65 67
+- Minimum cylinder: 0
+- Maximum cylinder: 199
+- Scan Direction: Left
 **Expected and actual result**
  
 | Algorithm | Service sequence | Expected total | Actual total |
@@ -119,10 +118,11 @@ This document records how the Disk Scheduling Simulator was tested. The simulato
  
 **GIVEN**
  
-| Initial head | Request queue | Minimum cylinder | Maximum cylinder | SCAN direction |
-|---|---|---|---|---|
-| 50 | 82,170,43,140,24,16,190 | 0 | 199 | Right |
- 
+- Initial Head: 50
+- Request Queue: 82,170,43,140,24,16,190
+- Minimum cylinder: 0
+- Maximum cylinder: 199
+- Scan Direction: Right
 **Expected and actual result**
  
 | Algorithm | Service sequence | Expected total | Actual total |
@@ -156,10 +156,11 @@ This document records how the Disk Scheduling Simulator was tested. The simulato
  
 **GIVEN**
  
-| Initial head | Request queue | Minimum cylinder | Maximum cylinder | SCAN direction |
-|---|---|---|---|---|
-| 50 | 40 60 70 | 0 | 199 | Right |
- 
+- Initial Head: 50
+- Request Queue: 40 60 70
+- Minimum cylinder: 0
+- Maximum cylinder: 199
+- Scan Direction: Right
 **Expected and actual result**
  
 | Algorithm | Service sequence | Expected total | Actual total |
@@ -193,10 +194,11 @@ This document records how the Disk Scheduling Simulator was tested. The simulato
  
 **GIVEN**
  
-| Initial head | Request queue | Minimum cylinder | Maximum cylinder | SCAN direction |
-|---|---|---|---|---|
-| 50 | 50 | 0 | 199 | Right |
- 
+- Initial Head: 50
+- Request Queue: 50
+- Minimum cylinder: 0
+- Maximum cylinder: 199
+- Scan Direction: Right
 **Expected and actual result**
  
 | Algorithm | Service sequence | Expected total | Actual total |
@@ -230,10 +232,11 @@ This document records how the Disk Scheduling Simulator was tested. The simulato
  
 **GIVEN**
  
-| Initial head | Request queue | Minimum cylinder | Maximum cylinder | SCAN direction |
-|---|---|---|---|---|
-| 100 | 10 20 30 | 0 | 199 | Right |
- 
+- Initial Head: 100
+- Request Queue: 10 20 30
+- Minimum cylinder: 0
+- Maximum cylinder: 199
+- Scan Direction: Right
 **Expected and actual result**
  
 | Algorithm | Service sequence | Expected total | Actual total |
@@ -267,10 +270,11 @@ This document records how the Disk Scheduling Simulator was tested. The simulato
  
 **GIVEN**
  
-| Initial head | Request queue | Minimum cylinder | Maximum cylinder | SCAN direction |
-|---|---|---|---|---|
-| 0 | 10 5 20 | 0 | 50 | Right |
- 
+- Initial Head: 0
+- Request Queue: 10 5 20
+- Minimum cylinder: 0
+- Maximum cylinder: 50
+- Scan Direction: Right
 **Expected and actual result**
  
 | Algorithm | Service sequence | Expected total | Actual total |
@@ -312,11 +316,11 @@ Each case should be rejected with an **Invalid Input** dialog and no results sho
  
 **IT1.** Initial head position must be a whole number.
  
-![IT1](screenshots/it1_error.png)
+![IT1](screenshots/it2_error.png)
  
 **IT2.** Initial head -5 is outside the range 0 to 199.
  
-![IT2](screenshots/it2_error.png)
+![IT2](screenshots/it1_error.png)
  
 **IT3.** Request queue cannot be empty.
  
