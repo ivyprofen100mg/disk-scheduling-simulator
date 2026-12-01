@@ -15,15 +15,17 @@ For each algorithm the program shows the initial head position, request queue, s
  
 - Three algorithms computed from the user's input (no hard-coded outputs)
 - Step-by-step movement table for every algorithm
-- Input validation (whole numbers only, non-negative cylinders, non-empty queue, cylinder range check)
-- Comparison of all three algorithms
+- Input validation (whole numbers only, non-empty queue, minimum cylinder smaller than maximum, head and every request within the disk range)
+- Comparison of all three algorithms, with ties reported (for example, "SSTF and SCAN")
+- Selectable SCAN direction (left or right)
 - Two ways to use it: a command-line interface (`main.py`) and a graphical interface (`gui.py`, built with Tkinter)
 # 4. Project Structure
  
 ```
 disk-scheduling-simulator/
 ├── docs/
-│   ├── Test_cases.md
+│   ├── screenshots/
+│   ├── Test_Cases.md
 │   └── USER_GUIDE.md
 ├── src/
 │   ├── fcfs.py
@@ -39,8 +41,9 @@ disk-scheduling-simulator/
 | `src/fcfs.py` | FCFS algorithm, results display, and shared input prompts |
 | `src/sstf.py` | SSTF algorithm and results display |
 | `src/scan.py` | SCAN (Elevator) algorithm, maximum-cylinder prompt, and results display |
-| `src/main.py` | Command-line program: runs all three algorithms and prints the comparison |
+| `src/main.py` | Command-line program (menu-driven): input validation, runs all three algorithms, and prints the comparison |
 | `src/gui.py` | Tkinter graphical interface |
+| `docs/screenshots/` | Input and output screenshots used in the test cases and user guide |
  
 # 5. Requirements
  
@@ -56,6 +59,8 @@ Run these from the project root folder.
 python src/main.py
 ```
  
+The command-line version shows a menu: enter inputs (option 1), run FCFS, SSTF, or SCAN (options 2 to 4), compare all three (option 5), open the graphical interface (option 6), or exit (option 7).
+ 
 **Graphical version**
  
 ```
@@ -64,9 +69,9 @@ python src/gui.py
  
 # 7. How to Run the Tests
  
-The tests are run by hand. Each test case in [docs/Test_cases.md](docs/Test_cases.md) lists an input and the result the program should give.
+The tests are run by hand. Each test case in [docs/Test_Cases.md](docs/Test_Cases.md) lists an input and the result the program should give.
  
-1. Open [docs/Test_cases.md](docs/Test_cases.md) and pick a test case (TC1 to TC8 for valid input, IT1 to IT5 for invalid input).
+1. Open [docs/Test_Cases.md](docs/Test_Cases.md) and pick a test case (TC1 to TC7 for valid input, IT1 to IT5 for invalid input).
 2. Start the program:
 ```
 python src/gui.py
@@ -93,10 +98,13 @@ To test with the command-line version instead, run `python src/main.py`, choose 
 - SCAN always travels to the disk boundary (the maximum cylinder when moving right, cylinder 0 when moving left) before reversing, even if no request is there.
 - A request equal to the current head position costs 0 cylinders.
 - When two requests are equally close in SSTF, the one that appears first in the queue is serviced first.
+- If the last request SCAN serves before reversing is already at the boundary, no extra boundary move is added.
+- Repeated cylinders in the request queue are allowed, and each one is serviced.
+- The initial head position and every request must lie between the minimum and maximum cylinder.
 # 9. Documentation
  
-- [docs/USER_GUIDE.md](docs/USER_GUIDE.md) explains the inputs, menu, and how to read the output.
-- [docs/Test_cases.md](docs/Test_cases.md) contains the test cases with expected and actual results.
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md) explains the inputs, the graphical and command-line versions, how to read the output, and the error messages.
+- [docs/Test_Cases.md](docs/Test_Cases.md) contains seven valid test cases (TC1 to TC7) and five invalid-input cases (IT1 to IT5), with expected and actual results and screenshots.
 # 10. Collaborators
  
 | Name | Username |
