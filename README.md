@@ -18,13 +18,11 @@ For each algorithm the program shows the initial head position, request queue, s
 - Input validation (whole numbers only, non-negative cylinders, non-empty queue, cylinder range check)
 - Comparison of all three algorithms
 - Two ways to use it: a command-line interface (`main.py`) and a graphical interface (`gui.py`, built with Tkinter)
-
 # 4. Project Structure
  
 ```
 disk-scheduling-simulator/
 ├── docs/
-│   ├── screenshots/
 │   ├── Test_cases.md
 │   └── USER_GUIDE.md
 ├── src/
@@ -48,7 +46,6 @@ disk-scheduling-simulator/
  
 - Python 3.9 or higher
 - No extra libraries are needed. Tkinter (for the GUI) comes with the standard Python installer on Windows and macOS. On Linux, install it with `sudo apt install python3-tk`.
-
 # 6. How to Run
  
 Run these from the project root folder.
@@ -67,23 +64,40 @@ python src/gui.py
  
 # 7. How to Run the Tests
  
-```
-python tests/test_disk_scheduling.py -v
-```
+The tests are run by hand. Each test case in [docs/Test_cases.md](docs/Test_cases.md) lists an input and the result the program should give.
  
-# 9. Assumptions
+1. Open [docs/Test_cases.md](docs/Test_cases.md) and pick a test case (TC1 to TC8 for valid input, IT1 to IT5 for invalid input).
+2. Start the program:
+```
+python src/gui.py
+```
+3. Enter the test case's values: initial head position, request queue, minimum cylinder, maximum cylinder, and SCAN direction.
+4. Click **RUN SIMULATION**.
+5. Compare the total head movement of FCFS, SSTF, and SCAN with the **Expected total** column. The test passes when they match.
+6. Click **CLEAR** before entering the next test case.
+For the invalid-input cases (IT1 to IT5), the program should show an **Invalid Input** message and no results.
+ 
+**Example (TC1)**
+ 
+| Initial head | Request queue | Min cylinder | Max cylinder | SCAN direction |
+|---|---|---|---|---|
+| 53 | 98 183 37 122 14 124 65 67 | 0 | 199 | right |
+ 
+Expected totals: FCFS = 640, SSTF = 236, SCAN = 331. Best performance: SSTF.
+ 
+To test with the command-line version instead, run `python src/main.py`, choose **1** to enter the inputs, then choose **5** to compare all three algorithms.
+ 
+# 8. Assumptions
  
 - Movement between two cylinders is the absolute difference of their numbers.
 - SCAN always travels to the disk boundary (the maximum cylinder when moving right, cylinder 0 when moving left) before reversing, even if no request is there.
 - A request equal to the current head position costs 0 cylinders.
 - When two requests are equally close in SSTF, the one that appears first in the queue is serviced first.
-
-# 10. Documentation
+# 9. Documentation
  
 - [docs/USER_GUIDE.md](docs/USER_GUIDE.md) explains the inputs, menu, and how to read the output.
 - [docs/Test_cases.md](docs/Test_cases.md) contains the test cases with expected and actual results.
-
-# 11. Collaborators
+# 10. Collaborators
  
 | Name | Username |
 |------|----------|
@@ -92,16 +106,14 @@ python tests/test_disk_scheduling.py -v
 | Matundan, Reinier Yvan C. | rnr-ban |
 | Valino, Kyle L. | KYVLY |
  
-
-# 12. Acknowledgement
+# 11. Acknowledgement
  
 The group would like to thank our course instructor, Mr. Joseph Cortez, for teaching us the concepts behind disk scheduling, for the clear guidelines in Platform Technologies, and for the guidance that helped us finish this project.
  
-# 13. Closing
+# 12. Closing
  
 This project helped us understand how disk scheduling algorithms decide the order of requests and how that affects total head movement. We hope it is useful for anyone learning the topic.
  
 Thank you for checking out our project.
  
 *Batangas State University – College of Informatics and Computing Sciences*
- 
